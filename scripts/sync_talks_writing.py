@@ -453,6 +453,8 @@ def main():
                     help="exit non-zero when any entry was held back")
     args = ap.parse_args()
     dry = args.dry_run or args.report_only
+    print(f"{dt.datetime.now().astimezone().isoformat(timespec='seconds')} "
+          f"sync_talks_writing start", flush=True)
 
     talks_payload = fetch_json(TALKS_URL)
     writing_payload = fetch_json(WRITING_URL)

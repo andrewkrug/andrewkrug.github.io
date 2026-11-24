@@ -128,7 +128,10 @@ Site photos live in `src/images/`:
 │   ├── robots.njk             # Template for /robots.txt
 │   ├── sitemap.njk            # Template for /sitemap.xml
 │   └── feed.njk               # Template for /feed.xml (RSS)
+├── scripts/
+│   └── sync_talks_writing.py  # Scheduled sync of approved talks/writing into src/_data/
 ├── .eleventy.js               # 11ty configuration
+├── Makefile                   # Convenience targets (setup, clean, preview, build)
 ├── package.json               # Dependencies and scripts
 └── README.md                  # This file
 ```

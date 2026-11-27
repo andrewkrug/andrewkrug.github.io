@@ -60,7 +60,7 @@ description: Find Andrew Krug at conferences, events, and speaking engagements a
         <div class="card-grid">
             {% set hasUpcoming = false %}
             {% for event in events.upcoming %}
-            {% if event.date | isFutureEvent %}
+            {% if (event.end_date or event.date) | isFutureEvent %}
             {% set hasUpcoming = true %}
             <div class="card event-card" data-type="upcoming {{ event.type }}">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
@@ -103,7 +103,7 @@ description: Find Andrew Krug at conferences, events, and speaking engagements a
 
         <div style="max-width: 800px; margin: 0 auto;">
             {% for event in events.upcoming %}
-            {% if event.date | isPastEvent %}
+            {% if (event.end_date or event.date) | isPastEvent %}
             <div class="card event-card" data-type="past {{ event.type }}" style="margin-bottom: 1.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: start;">
                     <div style="flex: 1;">

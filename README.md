@@ -131,7 +131,7 @@ Site photos live in `src/images/`:
 ├── scripts/
 │   └── sync_talks_writing.py  # Scheduled sync of approved talks/writing into src/_data/
 ├── .eleventy.js               # 11ty configuration
-├── Makefile                   # Convenience targets (setup, clean, preview, build)
+├── Makefile                   # Convenience targets (setup, clean, preview/run, build)
 ├── package.json               # Dependencies and scripts
 └── README.md                  # This file
 ```

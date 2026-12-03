@@ -163,7 +163,7 @@ by serving the `_site/` directory.
 
 ## License
 
-This project is open source and available under the MIT License.
+This project is open source and available under the Mozilla Public License 2.0 (see [LICENSE](LICENSE)).
 
 ## Contributing
 

@@ -93,6 +93,7 @@ Site photos live in `src/images/`:
 - `hero-headshot.jpg` - Home page hero profile image
 - `headshot.jpg` - Biography page image
 - `headshot-high-res.jpg` - Downloadable high-resolution headshot
+- `andrew-j-krug-resume.pdf` - Downloadable resume linked from the Biography page
 - `speaking-hero.jpg`, `writing-hero.jpg`, `wheres-andrew-hero.jpg` - Page hero background images
 - `holiday-pic-2025.jpg` - Holiday Update 2025 portrait
 - `blog/` - Images referenced by individual blog posts (each post points at its hero via the `image` front-matter field)

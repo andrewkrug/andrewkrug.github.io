@@ -98,7 +98,10 @@
     }
     </script>
 {% endif %}
-    
+    {% if hero_preload %}<!-- LCP hero background: the browser otherwise only discovers it from the
+         inline CSS after the stylesheet, so fetch it early at high priority. -->
+    <link rel="preload" as="image" href="{{ hero_preload }}" fetchpriority="high">
+    {% endif %}
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

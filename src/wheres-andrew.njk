@@ -247,7 +247,12 @@ document.addEventListener('DOMContentLoaded', function () {
         .filter(function (e) { return e.end >= today; })
         .sort(function (a, b) { return a.start - b.start; })[0];
 
-    if (!next) return;
+    if (!next) {
+        // No upcoming event: the min-height reservation is pointless now, so
+        // collapse the section entirely instead of leaving an invisible gap.
+        document.getElementById('countdown-section').style.display = 'none';
+        return;
+    }
 
     var daysEl = document.getElementById('countdown-days');
     var unitEl = document.getElementById('countdown-unit');

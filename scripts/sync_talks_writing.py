@@ -476,11 +476,11 @@ def main():
             print(f"          - {reason}")
 
     if held:
-        if not args.report_only:
+        if dry:
+            print(f"\n{len(held)} entry(ies) would be held back")
+        else:
             write_review(held)
             print(f"\n{len(held)} entry(ies) held back; details in {REVIEW_PATH}")
-        else:
-            print(f"\n{len(held)} entry(ies) would be held back")
 
     if not (n_talks or n_writing):
         print("\nNo new complete entries. Nothing to commit.")

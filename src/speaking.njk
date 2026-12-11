@@ -132,8 +132,9 @@ hero_preload: /images/speaking-hero.jpg
 
         const isoMatch = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
         if (isoMatch) {
-            // ISO format "2025-06-17"
-            return new Date(dateStr);
+            // ISO format "2025-06-17": append T00:00:00 so it parses as local
+            // midnight rather than UTC midnight (which is the day before in UTC- timezones)
+            return new Date(dateStr + 'T00:00:00');
         }
 
         // Fallback to native Date parsing

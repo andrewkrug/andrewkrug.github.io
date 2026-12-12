@@ -38,16 +38,24 @@ module.exports = function(eleventyConfig) {
     }
   });
 
+  // Date-only strings ("2026-08-06") parse as UTC midnight, while `today` below is
+  // local midnight: in UTC- timezones an event ending today would already compare
+  // as past. Parse date-only strings as local midnight, matching the countdown JS.
+  function parseEventDate(value) {
+    const str = String(value);
+    return /^\d{4}-\d{2}-\d{2}$/.test(str) ? new Date(str + "T00:00:00") : new Date(value);
+  }
+
   // Add date comparison filters
   eleventyConfig.addFilter("isPastEvent", function(dateString) {
-    const eventDate = new Date(dateString);
+    const eventDate = parseEventDate(dateString);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return eventDate < today;
   });
 
   eleventyConfig.addFilter("isFutureEvent", function(dateString) {
-    const eventDate = new Date(dateString);
+    const eventDate = parseEventDate(dateString);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return eventDate >= today;

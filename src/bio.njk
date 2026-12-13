@@ -244,11 +244,11 @@ Designed and developed Identity and Access Management stack serving 100,000+ con
 - **Email:** andrewkrug@gmail.com
 - **Phone:** 541.708.1002
 - **Location:** Medford, OR
-- **Website:** https://andrewkrug.dev
-- **Twitter:** @andrewkrug
-- **LinkedIn:** andrew-krug
-- **GitHub:** andrewkrug
-- **Instagram:** @therealandrewkrug
+- **Website:** {{ site.url }}
+- **Twitter:** @{{ site.social.twitter }}
+- **LinkedIn:** {{ site.social.linkedin }}
+- **GitHub:** {{ site.social.github }}
+- **Instagram:** @{{ site.social.instagram }}
 - **Newsletter:** https://farmstofirewalls.substack.com/
 
 ### Professional Services Available
@@ -264,7 +264,7 @@ Designed and developed Identity and Access Management stack serving 100,000+ con
 - Security Training & Workshops
 
 ---
-*Generated from andrewkrug.dev - ${new Date().toLocaleDateString()}*`;
+*Generated from {{ site.url }} - ${new Date().toLocaleDateString()}*`;
 
     const blob = new Blob([bioContent], { type: 'text/markdown' });
     const url = URL.createObjectURL(blob);

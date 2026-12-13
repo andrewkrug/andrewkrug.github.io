@@ -77,16 +77,6 @@ upcoming:
     venue: "Mandalay Bay"
     website: "https://blackhat.com"
 
-recent:
-  - name: "Datadog DASH"
-    location: "New York, NY"
-    coordinates: [40.7570, -74.0027]
-    date: "2024-03-15"
-    type: "security"
-    talk: ""
-    venue: "Javits"
-    website: "https://dashcon.io"
-
 regular_locations:
   - name: "Datadog HQ"
     location: "New York, NY"

@@ -32,9 +32,15 @@ hero_preload: /images/wheres-andrew-hero.jpg
 </section>
 
 
-<section class="section" id="countdown-section" style="padding-bottom: 0; min-height: 490px; visibility: hidden;">
+{%- set hasUpcomingEvent = false -%}
+{%- for event in events.upcoming -%}
+{%- if (event.end_date or event.date) | isFutureEvent -%}
+{%- set hasUpcomingEvent = true -%}
+{%- endif -%}
+{%- endfor %}
+<section class="section" id="countdown-section" style="padding-bottom: 0; visibility: hidden;{% if not hasUpcomingEvent %} display: none;{% endif %}">
     <div class="container">
-        <div style="background: var(--gradient); color: white; text-align: center; padding: 3rem 2rem; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg);">
+        <div style="background: var(--gradient); color: white; text-align: center; padding: 3rem 2rem; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg); min-height: 450px;">
             <p style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.875rem; font-weight: 600; opacity: 0.85; margin-bottom: 0.5rem;">Next Event</p>
             <div id="countdown-days" style="font-family: var(--font-secondary); font-size: clamp(4rem, 12vw, 8rem); font-weight: 700; line-height: 1;">–</div>
             <p id="countdown-unit" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">days to go</p>

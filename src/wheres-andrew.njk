@@ -44,7 +44,8 @@ hero_preload: /images/wheres-andrew-hero.jpg
             <p style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.875rem; font-weight: 600; opacity: 0.85; margin-bottom: 0.5rem;">Next Event</p>
             <div id="countdown-days" style="font-family: var(--font-secondary); font-size: clamp(4rem, 12vw, 8rem); font-weight: 700; line-height: 1;">–</div>
             <p id="countdown-unit" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">days to go</p>
-            <p id="countdown-event" style="font-size: 1.125rem; opacity: 0.95;"></p>
+            <!-- Reserve two lines of text so the client-side countdown fill does not shift the button or map below. -->
+            <p id="countdown-event" style="font-size: 1.125rem; line-height: 1.6; min-height: 3.6rem; opacity: 0.95;"></p>
             <a href="{{ site.calendly }}" class="btn btn-secondary" style="margin-top: 1.5rem; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.8); color: white;" target="_blank" rel="noopener noreferrer">📅 Book a Meeting There</a>
         </div>
     </div>

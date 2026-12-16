@@ -38,12 +38,24 @@ hero_preload: /images/speaking-hero.jpg
             Catching one of these events? See <a href="/wheres-andrew/" style="color: var(--primary-color);">Where's Andrew</a> to book a meeting on site.
         </p>
 
+        {# The sync script appends new talks to upcoming_talks and never moves past ones,
+           so partition both lists at build time rather than serving past talks as upcoming
+           and relying on the script below to move them after first paint. #}
+        {%- set all_talks = speaking.upcoming_talks.concat(speaking.recent_talks) -%}
+        {%- set hasUpcomingTalk = false -%}
+        {%- for talk in all_talks -%}
+        {%- if not talk.date | isPastEvent -%}
+        {%- set hasUpcomingTalk = true -%}
+        {%- endif -%}
+        {%- endfor %}
+
         <div class="card-grid" id="upcoming-talks-container">
-            <div id="no-upcoming-talks" class="card" style="display: none; text-align: center; padding: 3rem;">
+            <div id="no-upcoming-talks" class="card" style="{% if hasUpcomingTalk %}display: none; {% endif %}text-align: center; padding: 3rem;">
                 <h3 style="color: var(--text-secondary); font-weight: 400;">No upcoming talks scheduled</h3>
                 <p style="color: var(--text-secondary); margin-top: 1rem;">Check back later for new speaking engagements, or <a href="/contact/" style="color: var(--primary-color);">reach out</a> to book me for your event.</p>
             </div>
-            {% for talk in speaking.upcoming_talks %}
+            {% for talk in all_talks %}
+            {% if not talk.date | isPastEvent %}
             <div class="card talk-card" data-date="{{ talk.date }}" data-section="upcoming">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
                     <h3 style="margin: 0; flex: 1;">{{ talk.title }}</h3>
@@ -74,6 +86,7 @@ hero_preload: /images/speaking-hero.jpg
                 </div>
                 {% endif %}
             </div>
+            {% endif %}
             {% endfor %}
         </div>
     </div>
@@ -84,7 +97,8 @@ hero_preload: /images/speaking-hero.jpg
         <h2 class="section-title">Recent Talks</h2>
 
         <div class="card-grid" id="recent-talks-container">
-            {% for talk in speaking.recent_talks %}
+            {% for talk in all_talks %}
+            {% if talk.date | isPastEvent %}
             <div class="card talk-card" data-date="{{ talk.date }}" data-section="recent">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
                     <h3 style="margin: 0; flex: 1;">{{ talk.title }}</h3>
@@ -108,6 +122,7 @@ hero_preload: /images/speaking-hero.jpg
                 </div>
                 {% endif %}
             </div>
+            {% endif %}
             {% endfor %}
         </div>
     </div>

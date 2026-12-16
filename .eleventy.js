@@ -40,9 +40,12 @@ module.exports = function(eleventyConfig) {
 
   // Date-only strings ("2026-08-06") parse as UTC midnight, while `today` below is
   // local midnight: in UTC- timezones an event ending today would already compare
-  // as past. Parse date-only strings as local midnight, matching the countdown JS.
+  // as past. Month-only dates ("August 2026") mean the 1st of that month. Parse both
+  // as local midnight, matching the countdown and speaking-page JS.
   function parseEventDate(value) {
     const str = String(value);
+    const monthYear = str.match(/^(\w+)\s+(\d{4})$/);
+    if (monthYear) return new Date(`${monthYear[1]} 1, ${monthYear[2]}`);
     return /^\d{4}-\d{2}-\d{2}$/.test(str) ? new Date(str + "T00:00:00") : new Date(value);
   }
 

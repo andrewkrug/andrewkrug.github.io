@@ -435,8 +435,11 @@ def current_branch():
 
 def site_builds():
     """The merged YAML must still build, or the data lands broken on a live site."""
-    r = subprocess.run(["npm", "run", "build"], cwd=REPO_DIR, capture_output=True,
-                       text=True, timeout=600)
+    try:
+        r = subprocess.run(["npm", "run", "build"], cwd=REPO_DIR, capture_output=True,
+                           text=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        return False, "build timed out after 600s"
     return r.returncode == 0, (r.stderr or r.stdout).strip()[-600:]
 
 

@@ -15,7 +15,7 @@ A modern, responsive personal website built with 11ty (Eleventy) for technical i
 - **Home** (`/`): Landing page featuring a hero section with introduction, overview of services, recent highlights, and call-to-action to connect
 - **Biography** (`/bio/`): Detailed professional background, career highlights, and downloadable high-resolution headshot for media and event organizers
 - **Where's Andrew** (`/wheres-andrew/`): Interactive event tracker showing upcoming conferences and speaking engagements, past events with video recordings, and regular locations. Includes map visualization for finding Andrew at events
-- **Speaking** (`/speaking/`): Speaking topics, previous engagements, testimonials, and booking information for conference organizers
+- **Speaking** (`/speaking/`): Speaking topics, upcoming and recent talks, and booking information for conference organizers
 - **Writing** (`/writing/`): Collection of technical articles, blog posts, and thought leadership content with featured articles, recent publications, and links to external platforms
 - **Blog** (`/blog/`): Original longer-form posts published on this site, with an RSS feed at `/feed.xml`
 - **Contact** (`/contact/`): Contact information (email, Calendly booking link, social profiles) and professional service information for collaboration, speaking requests, and general inquiries. There is no contact form

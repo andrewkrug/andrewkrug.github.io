@@ -35,6 +35,7 @@ A modern, responsive personal website built with 11ty (Eleventy) for technical i
 
 - Node.js (version 18 or higher, required by Eleventy 3.x)
 - npm or yarn
+- Python 3 with PyYAML (`python3 -m pip install pyyaml`), only needed to run `scripts/sync_talks_writing.py`
 
 ### Installation
 

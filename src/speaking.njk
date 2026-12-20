@@ -59,7 +59,7 @@ hero_preload: /images/speaking-hero.jpg
             <div class="card talk-card" data-date="{{ talk.date }}" data-section="upcoming">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
                     <h3 style="margin: 0; flex: 1;">{{ talk.title }}</h3>
-                    <span style="background: {% if talk.type == 'Keynote' %}var(--accent-color){% elif talk.type == 'Technical' %}var(--primary-color){% else %}var(--primary-color){% endif %}; color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.875rem; font-weight: 500;">{{ talk.type }}</span>
+                    <span style="background: {% if talk.type == 'Keynote' %}var(--accent-color){% else %}var(--primary-color){% endif %}; color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.875rem; font-weight: 500;">{{ talk.type }}</span>
                 </div>
                 <p style="color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500;">
                     {{ talk.event }} • {{ talk.location }} • {{ talk.date }}

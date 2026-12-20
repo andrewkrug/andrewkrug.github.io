@@ -274,7 +274,8 @@ Designed and developed Identity and Access Management stack serving 100,000+ con
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    // Revoking synchronously can cancel the download before Firefox/Safari starts it.
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 }
 </script>
 

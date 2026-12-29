@@ -33,6 +33,11 @@ featured_articles:
   - Google Cloud
   url: https://www.datadoghq.com/blog/cloud-security-study-learnings-2025/
 recent_articles:
+- title: 8 Signs Your Logo is Outdated.
+  publication: lrs.com
+  date: April 24, 2026
+  description: This article was written by Andrew Krug, who is associated with the topic of web solutions.
+  url: https://www.lrs.com/Blog/Categories/6/Web-Solutions/blog/
 - title: Datadog flags rising DevSecOps risk from ageing code
   publication: securitybrief.com.au
   date: February 27, 2026

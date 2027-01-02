@@ -137,5 +137,47 @@
             }
         });
     </script>
+<!-- whats-new:begin (generated from CHANGELOG.md by nightly-optimize) -->
+<script>
+(function () {
+  var data = { "releases": [{ "date": "2027-01-01", "items": ["The Writing page has been updated with the latest published pieces and press mentions."] }], "banner": null };
+  function el(tag, css, text) { var n = document.createElement(tag); n.style.cssText = css; if (text) n.textContent = text; return n; }
+  function seen(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function mark(k) { try { localStorage.setItem(k, "1"); } catch (e) { return; } }
+  function start() {
+    var base = "font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff;border:1px solid #bbb;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:2147483000;";
+    var panel = el("div", base + "position:fixed;left:12px;bottom:52px;width:min(340px,calc(100vw - 24px));max-height:60vh;overflow:auto;border-radius:8px;padding:4px 14px;display:none");
+    data.releases.forEach(function (r) {
+      panel.appendChild(el("h3", "font-size:14px;margin:10px 0 4px", r.date));
+      var ul = el("ul", "margin:0 0 8px;padding-left:18px");
+      r.items.forEach(function (i) { ul.appendChild(el("li", "", i)); });
+      panel.appendChild(ul);
+    });
+    var btn = el("button", base + "position:fixed;left:12px;bottom:12px;border-radius:16px;padding:5px 12px;cursor:pointer", "What's new");
+    btn.type = "button";
+    function toggle(open) { panel.style.display = open ? "block" : "none"; btn.setAttribute("aria-expanded", String(open)); }
+    btn.onclick = function () { toggle(panel.style.display === "none"); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
+    document.body.appendChild(panel);
+    document.body.appendChild(btn);
+    var b = data.banner, d = new Date();
+    var today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    if (!b || today > b.until || seen("whats-new:" + b.id)) return;
+    var bar = el("div", base + "position:fixed;left:12px;right:12px;top:12px;border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:center");
+    bar.setAttribute("role", "status");
+    bar.appendChild(el("span", "flex:1", b.text));
+    var more = el("button", "cursor:pointer", "Details"), x = el("button", "cursor:pointer", "Dismiss");
+    more.type = x.type = "button";
+    function close() { mark("whats-new:" + b.id); bar.remove(); }
+    more.onclick = function () { close(); toggle(true); };
+    x.onclick = close;
+    bar.appendChild(more);
+    bar.appendChild(x);
+    document.body.appendChild(bar);
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+<!-- whats-new:end -->
 </body>
 </html>
